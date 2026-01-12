@@ -3,6 +3,7 @@ import type {
   AuthResponse,
   User,
   Seller,
+  Admin,
   Product,
   ProductFilters,
   Cart,
@@ -254,7 +255,7 @@ class MockApiService {
     name: string;
     email: string;
     password: string;
-    role?: 'buyer' | 'seller';
+    role?: 'buyer' | 'seller' | 'admin';
     storeName?: string;
     storeDescription?: string;
     idCardPhoto?: string;
@@ -285,6 +286,11 @@ class MockApiService {
       (newUser as Seller).is_verified = false;
       (newUser as Seller).id_card_photo = data.idCardPhoto;
       (newUser as Seller).verification_status = 'pending';
+    } else if (data.role === 'admin') {
+      newUser = {
+        ...baseUser,
+        role: 'admin',
+      } as Admin;
     } else {
       newUser = baseUser;
     }

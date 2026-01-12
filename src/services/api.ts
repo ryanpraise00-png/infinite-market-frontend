@@ -8,6 +8,7 @@ import type {
   Cart,
   CartItem,
   Order,
+  SellerOrder,
   Payment,
   Wallet,
   WalletTransaction,
@@ -81,7 +82,7 @@ class ApiService {
     name: string;
     email: string;
     password: string;
-    role?: 'buyer' | 'seller';
+    role?: 'buyer' | 'seller' | 'admin';
     storeName?: string;
     storeDescription?: string;
     idCardPhoto?: string;

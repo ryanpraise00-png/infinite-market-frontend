@@ -1,244 +1,265 @@
+import React from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { AuthProvider } from './contexts/AuthContext';
-import { Layout } from './components/Layout/Layout';
-import { ProtectedRoute } from './utils/ProtectedRoute';
+import { LanguageProvider } from './contexts/LanguageContext';
 
-// Public Pages
+// Import pages
 import { Login } from './pages/Login';
 import { Register } from './pages/Register';
 import { Home } from './pages/Home';
-import { Products } from './pages/Products';
-import { ProductDetail } from './pages/ProductDetail';
-
-// Buyer Pages
-import { Cart } from './pages/Cart';
-import { Checkout } from './pages/Checkout';
-import { Orders } from './pages/Orders';
-import { OrderDetail } from './pages/OrderDetail';
+import { Settings } from './pages/Settings';
 import { Profile } from './pages/Profile';
-
-// Seller Pages
-import { SellerDashboard } from './pages/seller/Dashboard';
-import { SellerProducts } from './pages/seller/Products';
-import { ProductForm } from './pages/seller/ProductForm';
-import { SellerOrders } from './pages/seller/Orders';
-import { SellerWallet } from './pages/seller/Wallet';
-
-// Admin Pages
+import { Products } from './pages/Products';
+import { Cart } from './pages/Cart';
+import { Orders } from './pages/Orders';
+import { ProductDetail } from './pages/ProductDetail';
+import { Checkout } from './pages/Checkout';
+import { OrderDetail } from './pages/OrderDetail';
+import { AdminRegister } from './pages/admin/Register';
 import { AdminDashboard } from './pages/admin/Dashboard';
 import { AdminUsers } from './pages/admin/Users';
 import { AdminSellers } from './pages/admin/Sellers';
 import { AdminProducts } from './pages/admin/Products';
 import { AdminOrders } from './pages/admin/Orders';
+import { SellerDashboard } from './pages/seller/Dashboard';
+import { BuyerDashboard } from './pages/buyer/Dashboard';
+import { SellerProducts } from './pages/seller/Products';
+import { SellerOrders } from './pages/seller/Orders';
+import { SellerWallet } from './pages/seller/Wallet';
+
+// Import components
+import { Layout } from './components/Layout/Layout';
+import { ProtectedRoute } from './components/ProtectedRoute';
 
 function App() {
   return (
-    <BrowserRouter>
+    <LanguageProvider>
       <AuthProvider>
-        <Routes>
-          {/* Public Routes */}
-          <Route path="/login" element={<Login />} />
-          <Route path="/register" element={<Register />} />
-          
-          {/* Protected Routes with Layout */}
-          <Route
-            path="/"
-            element={
-              <Layout>
-                <Home />
-              </Layout>
-            }
-          />
-          <Route
-            path="/products"
-            element={
-              <Layout>
-                <Products />
-              </Layout>
-            }
-          />
-          <Route
-            path="/products/:id"
-            element={
-              <Layout>
-                <ProductDetail />
-              </Layout>
-            }
-          />
-
-          {/* Buyer Routes */}
-          <Route
-            path="/cart"
-            element={
-              <Layout>
-                <ProtectedRoute allowedRoles={['buyer']}>
-                  <Cart />
-                </ProtectedRoute>
-              </Layout>
-            }
-          />
-          <Route
-            path="/checkout"
-            element={
-              <Layout>
-                <ProtectedRoute allowedRoles={['buyer']}>
-                  <Checkout />
-                </ProtectedRoute>
-              </Layout>
-            }
-          />
-          <Route
-            path="/orders"
-            element={
-              <Layout>
-                <ProtectedRoute allowedRoles={['buyer']}>
-                  <Orders />
-                </ProtectedRoute>
-              </Layout>
-            }
-          />
-          <Route
-            path="/orders/:id"
-            element={
-              <Layout>
-                <ProtectedRoute allowedRoles={['buyer']}>
-                  <OrderDetail />
-                </ProtectedRoute>
-              </Layout>
-            }
-          />
-
-          {/* Profile (All Roles) */}
-          <Route
-            path="/profile"
-            element={
-              <Layout>
+        <BrowserRouter>
+          <Routes>
+            {/* Public Routes */}
+            <Route path="/login" element={<Login />} />
+            <Route path="/register" element={<Register />} />
+            
+            {/* Protected Routes with Layout */}
+            <Route
+              path="/"
+              element={
+                <Layout>
+                  <Home />
+                </Layout>
+              }
+            />
+            
+            <Route
+              path="/products"
+              element={
+                <Layout>
+                  <Products />
+                </Layout>
+              }
+            />
+            
+            <Route
+              path="/products/:id"
+              element={
+                <Layout>
+                  <ProductDetail />
+                </Layout>
+              }
+            />
+            
+            <Route
+              path="/settings"
+              element={
                 <ProtectedRoute>
-                  <Profile />
+                  <Layout>
+                    <Settings />
+                  </Layout>
                 </ProtectedRoute>
-              </Layout>
-            }
-          />
-
-          {/* Seller Routes */}
-          <Route
-            path="/seller/dashboard"
-            element={
-              <Layout>
-                <ProtectedRoute allowedRoles={['seller']}>
-                  <SellerDashboard />
+              }
+            />
+            
+            {/* Buyer Routes */}
+            <Route
+              path="/buyer/dashboard"
+              element={
+                <ProtectedRoute requiredRole="buyer">
+                  <Layout>
+                    <BuyerDashboard />
+                  </Layout>
                 </ProtectedRoute>
-              </Layout>
-            }
-          />
-          <Route
-            path="/seller/products"
-            element={
-              <Layout>
-                <ProtectedRoute allowedRoles={['seller']}>
-                  <SellerProducts />
+              }
+            />
+            
+            <Route
+              path="/cart"
+              element={
+                <ProtectedRoute requiredRole="buyer">
+                  <Layout>
+                    <Cart />
+                  </Layout>
                 </ProtectedRoute>
-              </Layout>
-            }
-          />
-          <Route
-            path="/seller/products/new"
-            element={
-              <Layout>
-                <ProtectedRoute allowedRoles={['seller']}>
-                  <ProductForm />
+              }
+            />
+            
+            <Route
+              path="/checkout"
+              element={
+                <ProtectedRoute requiredRole="buyer">
+                  <Layout>
+                    <Checkout />
+                  </Layout>
                 </ProtectedRoute>
-              </Layout>
-            }
-          />
-          <Route
-            path="/seller/products/:id/edit"
-            element={
-              <Layout>
-                <ProtectedRoute allowedRoles={['seller']}>
-                  <ProductForm />
+              }
+            />
+            
+            <Route
+              path="/orders"
+              element={
+                <ProtectedRoute requiredRole="buyer">
+                  <Layout>
+                    <Orders />
+                  </Layout>
                 </ProtectedRoute>
-              </Layout>
-            }
-          />
-          <Route
-            path="/seller/orders"
-            element={
-              <Layout>
-                <ProtectedRoute allowedRoles={['seller']}>
-                  <SellerOrders />
+              }
+            />
+            
+            <Route
+              path="/orders/:id"
+              element={
+                <ProtectedRoute requiredRole="buyer">
+                  <Layout>
+                    <OrderDetail />
+                  </Layout>
                 </ProtectedRoute>
-              </Layout>
-            }
-          />
-          <Route
-            path="/seller/wallet"
-            element={
-              <Layout>
-                <ProtectedRoute allowedRoles={['seller']}>
-                  <SellerWallet />
+              }
+            />
+            
+            {/* Seller Routes */}
+            <Route
+              path="/seller/dashboard"
+              element={
+                <ProtectedRoute requiredRole="seller">
+                  <Layout>
+                    <SellerDashboard />
+                  </Layout>
                 </ProtectedRoute>
-              </Layout>
-            }
-          />
-
-          {/* Admin Routes */}
-          <Route
-            path="/admin/dashboard"
-            element={
-              <Layout>
-                <ProtectedRoute allowedRoles={['admin']}>
-                  <AdminDashboard />
+              }
+            />
+            
+            <Route
+              path="/seller/products"
+              element={
+                <ProtectedRoute requiredRole="seller">
+                  <Layout>
+                    <SellerProducts />
+                  </Layout>
                 </ProtectedRoute>
-              </Layout>
-            }
-          />
-          <Route
-            path="/admin/users"
-            element={
-              <Layout>
-                <ProtectedRoute allowedRoles={['admin']}>
-                  <AdminUsers />
+              }
+            />
+            
+            <Route
+              path="/seller/orders"
+              element={
+                <ProtectedRoute requiredRole="seller">
+                  <Layout>
+                    <SellerOrders />
+                  </Layout>
                 </ProtectedRoute>
-              </Layout>
-            }
-          />
-          <Route
-            path="/admin/sellers"
-            element={
-              <Layout>
-                <ProtectedRoute allowedRoles={['admin']}>
-                  <AdminSellers />
+              }
+            />
+            
+            <Route
+              path="/seller/wallet"
+              element={
+                <ProtectedRoute requiredRole="seller">
+                  <Layout>
+                    <SellerWallet />
+                  </Layout>
                 </ProtectedRoute>
-              </Layout>
-            }
-          />
-          <Route
-            path="/admin/products"
-            element={
-              <Layout>
-                <ProtectedRoute allowedRoles={['admin']}>
-                  <AdminProducts />
+              }
+            />
+            
+            {/* Admin Routes */}
+            <Route
+              path="/admin/register"
+              element={<AdminRegister />}
+            />
+            
+            <Route
+              path="/admin/dashboard"
+              element={
+                <ProtectedRoute requiredRole="admin">
+                  <Layout>
+                    <AdminDashboard />
+                  </Layout>
                 </ProtectedRoute>
-              </Layout>
-            }
-          />
-          <Route
-            path="/admin/orders"
-            element={
-              <Layout>
-                <ProtectedRoute allowedRoles={['admin']}>
-                  <AdminOrders />
+              }
+            />
+            
+            <Route
+              path="/admin/users"
+              element={
+                <ProtectedRoute requiredRole="admin">
+                  <Layout>
+                    <AdminUsers />
+                  </Layout>
                 </ProtectedRoute>
-              </Layout>
-            }
-          />
-
-          {/* Catch all - redirect to home */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+              }
+            />
+            
+            <Route
+              path="/admin/sellers"
+              element={
+                <ProtectedRoute requiredRole="admin">
+                  <Layout>
+                    <AdminSellers />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
+            
+            <Route
+              path="/admin/products"
+              element={
+                <ProtectedRoute requiredRole="admin">
+                  <Layout>
+                    <AdminProducts />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
+            
+            <Route
+              path="/admin/orders"
+              element={
+                <ProtectedRoute requiredRole="admin">
+                  <Layout>
+                    <AdminOrders />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
+            
+            {/* Profile Route */}
+            <Route
+              path="/profile"
+              element={
+                <ProtectedRoute>
+                  <Layout>
+                    <Profile />
+                  </Layout>
+                </ProtectedRoute>
+              }
+            />
+            
+            {/* Catch all route */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </BrowserRouter>
       </AuthProvider>
-    </BrowserRouter>
+    </LanguageProvider>
   );
 }
 

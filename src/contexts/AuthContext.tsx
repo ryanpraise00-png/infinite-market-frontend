@@ -11,7 +11,7 @@ interface AuthContextType {
     name: string;
     email: string;
     password: string;
-    role?: 'buyer' | 'seller';
+    role?: 'buyer' | 'seller' | 'admin';
     storeName?: string;
     storeDescription?: string;
     idCardPhoto?: string;
@@ -60,7 +60,15 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setUser(response.user);
   };
 
-  const register = async (data: { name: string; email: string; password: string; role?: 'buyer' | 'seller' }) => {
+  const register = async (data: { 
+    name: string; 
+    email: string; 
+    password: string; 
+    role?: 'buyer' | 'seller' | 'admin'; 
+    storeName?: string; 
+    storeDescription?: string; 
+    idCardPhoto?: string; 
+  }) => {
     const response: AuthResponse = await apiService.register(data);
     localStorage.setItem('access_token', response.access);
     localStorage.setItem('refresh_token', response.refresh);
